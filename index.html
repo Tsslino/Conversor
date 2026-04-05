@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebP Engine Pro | Tassio Lino</title>
+    
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    
+    <link rel="shortcut icon" href="favicon.ico">
+    
+    <link rel="manifest" href="site.webmanifest">
+    
+    <meta name="theme-color" content="#0c0c0e">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0c0c0e;
+            --surface: #141417;
+            --border: #2d2d32;
+            --accent: #3b82f6;
+            --success: #10b981;
+            --text-main: #fafafa;
+            --text-muted: #71717a;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-card {
+            width: 100%;
+            max-width: 650px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+        }
+
+        /* Top Bar Estilo Software */
+        .window-header {
+            background: #1c1c21;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .window-title { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); letter-spacing: 1px; }
+        
+        .dots { display: flex; gap: 6px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+
+        /* Área de Upload Inicial */
+        .upload-section {
+            padding: 60px 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .upload-section:hover { background: rgba(59, 130, 246, 0.02); }
+
+        /* Dashboard de Processamento */
+        .engine-room {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .engine-grid {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 25px;
+            background: #09090b;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .preview-container {
+            width: 180px;
+            height: 180px;
+            background: #1c1c21;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .preview-container img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .specs-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .spec-item {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #1c1c21;
+            padding-bottom: 5px;
+        }
+
+        .spec-label { color: var(--text-muted); }
+        .spec-value { color: var(--accent); }
+
+        /* Barra de Progresso Simulada */
+        .status-bar {
+            margin-top: 25px;
+            background: #1c1c21;
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+            transition: width 1s ease;
+        }
+
+        .action-area {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn-download { background: var(--accent); color: white; }
+        .btn-download:hover { background: #2563eb; transform: translateY(-1px); }
+
+        .btn-cancel { background: #1c1c21; color: var(--text-muted); }
+        .btn-cancel:hover { color: white; }
+
+        footer {
+            margin-top: 40px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+        }
+
+        .creator-tag { color: var(--text-main); font-weight: 700; border-left: 2px solid var(--accent); padding-left: 8px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <div class="window-header">
+            <div class="dots">
+                <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+            <div class="window-title">IMAGE_PROCESSOR_V2.0</div>
+            <div style="width: 42px"></div>
+        </div>
+
+        <label for="fileInput" class="upload-section" id="uploadBox">
+            <p style="font-size: 1.2rem; font-weight: 600; margin-bottom: 8px;">Importar WebP</p>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Arraste ou clique para iniciar o motor de conversão</p>
+            <input type="file" id="fileInput" accept="image/webp" style="display: none;">
+        </label>
+
+        <div class="engine-room" id="engineRoom">
+            <div class="engine-grid">
+                <div class="preview-container">
+                    <img id="previewImg" src="">
+                </div>
+                <div class="specs-panel">
+                    <div class="spec-item">
+                        <span class="spec-label">ARQUIVO:</span>
+                        <span class="spec-value" id="fname">--</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">DIMENSÃO:</span>
+                        <span class="spec-value" id="fres">--</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">ORIGEM:</span>
+                        <span class="spec-value">WEBP</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">DESTINO:</span>
+                        <span class="spec-value" style="color: var(--success)">PNG_LOSSLESS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="status-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <p id="statusTxt" style="font-size: 0.7rem; color: var(--text-muted); margin-top: 10px; font-family: 'JetBrains Mono';">STATUS: PRONTO PARA EXTRAÇÃO</p>
+
+            <div class="action-area">
+                <button class="btn btn-download" id="dlBtn">Finalizar e Salvar</button>
+                <button class="btn btn-cancel" onclick="location.reload()">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        ENGINEERED BY <span class="creator-tag">TASSIO LINO</span>
+    </footer>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const uploadBox = document.getElementById('uploadBox');
+        const engineRoom = document.getElementById('engineRoom');
+        const previewImg = document.getElementById('previewImg');
+        const progressBar = document.getElementById('progressBar');
+        const statusTxt = document.getElementById('statusTxt');
+
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if(!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    // UI Transitions
+                    uploadBox.style.display = 'none';
+                    engineRoom.style.display = 'block';
+                    
+                    // Set Data
+                    previewImg.src = event.target.result;
+                    document.getElementById('fname').innerText = file.name.toUpperCase();
+                    document.getElementById('fres').innerText = `${img.width}x${img.height}PX`;
+
+                    // Simular Processamento
+                    setTimeout(() => {
+                        progressBar.style.width = '100%';
+                        statusTxt.innerText = "STATUS: COMPILADO COM SUCESSO";
+                        statusTxt.style.color = "var(--success)";
+                    }, 500);
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+
+                    document.getElementById('dlBtn').onclick = () => {
+                        const link = document.createElement('a');
+                        link.download = file.name.replace('.webp', '') + '_pro.png';
+                        link.href = canvas.toDataURL('image/png');
+                        link.click();
+                    };
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
+</body>
+</html>
